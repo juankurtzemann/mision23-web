@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollReveal } from "./ScrollReveal";
+import { ScaleOnScroll, Rotate3D, SlideIn } from "./ScrollAnimations";
 
 export function AboutJuan() {
   return (
@@ -91,7 +92,7 @@ export function AboutJuan() {
             </div>
 
             {/* Photo side — just the Gondolazo */}
-            <ScrollReveal delay={100}>
+            <ScaleOnScroll>
               <div className="relative overflow-hidden rounded-2xl border border-border shadow-xl">
                 <img
                   src="/images/gondolazo.jpg"
@@ -107,13 +108,13 @@ export function AboutJuan() {
                   </p>
                 </div>
               </div>
-            </ScrollReveal>
+            </ScaleOnScroll>
           </div>
         </div>
       </section>
 
       {/* Manifesto video — own full-width section */}
-      <section className="bg-asfalto py-16 sm:py-20">
+      <section className="bg-asfalto py-16 sm:py-20 overflow-hidden">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <ScrollReveal>
             <div className="text-center">
@@ -129,31 +130,29 @@ export function AboutJuan() {
             </div>
           </ScrollReveal>
 
-          <ScrollReveal>
-            <div className="mt-8 flex justify-center">
-              {/* Phone mockup */}
-              <div className="relative w-[280px] sm:w-[300px]">
-                {/* Phone frame */}
-                <div className="rounded-[2.5rem] border-[6px] border-white/15 bg-black p-1.5 shadow-2xl shadow-black/40">
-                  {/* Notch */}
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 h-6 w-24 rounded-b-2xl bg-black z-10" />
-                  {/* Screen */}
-                  <div className="overflow-hidden rounded-[2rem] bg-black">
-                    <iframe
-                      src="https://www.instagram.com/p/DUY-uSXgZPq/embed"
-                      className="h-[540px] w-full border-0 sm:h-[580px]"
-                      loading="lazy"
-                      title="Video del manifiesto de Misión 23"
-                      allowTransparency
-                      allow="encrypted-media"
-                    />
-                  </div>
+          <Rotate3D className="mt-8 flex justify-center">
+            {/* Phone mockup */}
+            <div className="relative w-[280px] sm:w-[300px]">
+              {/* Phone frame */}
+              <div className="rounded-[2.5rem] border-[6px] border-white/15 bg-black p-1.5 shadow-2xl shadow-black/40">
+                {/* Notch */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 h-6 w-24 rounded-b-2xl bg-black z-10" />
+                {/* Screen */}
+                <div className="overflow-hidden rounded-[2rem] bg-black">
+                  <iframe
+                    src="https://www.instagram.com/p/DUY-uSXgZPq/embed"
+                    className="h-[540px] w-full border-0 sm:h-[580px]"
+                    loading="lazy"
+                    title="Video del manifiesto de Misión 23"
+                    allowTransparency
+                    allow="encrypted-media"
+                  />
                 </div>
-                {/* Reflection glow */}
-                <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-b from-celeste/10 to-dorado/5 blur-2xl" />
               </div>
+              {/* Reflection glow */}
+              <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-b from-celeste/10 to-dorado/5 blur-2xl" />
             </div>
-          </ScrollReveal>
+          </Rotate3D>
         </div>
       </section>
     </>

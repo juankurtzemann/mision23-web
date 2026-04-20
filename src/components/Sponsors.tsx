@@ -24,7 +24,7 @@ export function Sponsors() {
 
         {/* Sponsor grid - placeholder slots */}
         <ScrollReveal>
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 stagger">
             {/* Main sponsor slot */}
             <div className="col-span-2 flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-dorado/30 bg-dorado/5 p-8 text-center sm:row-span-2">
               <div className="rounded-full bg-dorado/10 p-4">

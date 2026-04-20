@@ -22,14 +22,14 @@ export function FAQ() {
           {faqData.map((category) => (
             <ScrollReveal key={category.category}>
               <div>
-                <h3 className="mb-4 font-heading text-sm font-700 tracking-wider text-celeste-dark uppercase">
+                <h3 className="animated-underline mb-4 font-heading text-sm font-700 tracking-wider text-celeste-dark uppercase">
                   {category.category}
                 </h3>
                 <div className="space-y-2">
                   {category.items.map((item) => (
                     <details
                       key={item.q}
-                      className="group rounded-xl border border-border bg-white transition-all hover:border-celeste/30"
+                      className="spotlight-card group rounded-xl border border-border bg-white"
                     >
                       <summary className="flex cursor-pointer items-center justify-between gap-4 px-5 py-4">
                         <span className="text-sm font-semibold text-text sm:text-base">

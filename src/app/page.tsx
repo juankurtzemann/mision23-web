@@ -2,7 +2,9 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { Mission } from "@/components/Mission";
+import { HorizontalRules } from "@/components/HorizontalRules";
 import { Impact } from "@/components/Impact";
+import { ParallaxDivider } from "@/components/ParallaxDivider";
 import { RouteMap } from "@/components/RouteMap";
 import { AboutJuan } from "@/components/AboutJuan";
 import { FoodBanks } from "@/components/FoodBanks";
@@ -20,7 +22,13 @@ export default function Home() {
         <Hero />
         <Marquee />
         <Mission />
+        <HorizontalRules />
         <Impact />
+        <ParallaxDivider
+          image="/images/juan-bandera.jpg"
+          alt="Juan con la bandera argentina"
+          text="10.000 km por delante."
+        />
         <RouteMap />
         <AboutJuan />
         <FoodBanks />

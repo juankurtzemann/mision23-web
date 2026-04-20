@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Misión 23 — 23 Provincias, 23 Días, 100.000 Platos",
+  title: "Misión 23",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
   description:
     "Juan Kurtzemann recorre las 23 provincias argentinas en 23 días para juntar 100.000 platos de comida junto a Bancos de Alimentos de Argentina. Sumate a la misión.",
   metadataBase: new URL("https://mision23.com"),

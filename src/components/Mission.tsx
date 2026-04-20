@@ -1,6 +1,7 @@
 "use client";
 
 import { ScrollReveal } from "./ScrollReveal";
+import { SlideIn, TextReveal, CountUp } from "./ScrollAnimations";
 
 const rules = [
   {
@@ -56,22 +57,26 @@ export function Mission() {
           </div>
         </ScrollReveal>
 
+        <div className="mx-auto mt-8 max-w-3xl">
+          <TextReveal
+            text="Me fui de Argentina a los 18, viví en 7 países, y en algún momento entendí algo que me cambió: mi misión real era volver y ayudar a mi propio país."
+            className="text-center text-base leading-relaxed text-text-secondary sm:text-lg"
+          />
+        </div>
+
         <ScrollReveal>
-          <div className="mx-auto mt-8 max-w-3xl space-y-4 text-center text-base leading-relaxed text-text-secondary sm:text-lg">
-            <p>
-              Me fui de Argentina a los 18, viví en 7 países, y en algún momento entendí algo
-              que me cambió: <strong className="text-text">mi misión real era volver y ayudar a mi propio país.</strong>
-            </p>
-            <p className="text-xl font-semibold text-text sm:text-2xl">
-              En Argentina hay gente pasando hambre. Y yo no puedo mirar para otro lado.
-            </p>
-            <p>
-              Misión 23 es cruzar las 23 provincias argentinas en 23 días para recaudar{" "}
-              <strong className="text-dorado-dark">100.000 platos de comida</strong> junto a Bancos de Alimentos de Argentina.
-              Cada día, todo tiene que estar completo antes de las 23:59.
-              <strong className="text-text"> Si no se cumple, se ve en cámara.</strong>
-            </p>
-          </div>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-xl font-semibold text-text sm:text-2xl">
+            En Argentina hay gente pasando hambre. Y yo no puedo mirar para otro lado.
+          </p>
+        </ScrollReveal>
+
+        <ScrollReveal>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-base leading-relaxed text-text-secondary sm:text-lg">
+            Misión 23 es cruzar las 23 provincias argentinas en 23 días para recaudar{" "}
+            <strong className="text-dorado-dark">100.000 platos de comida</strong> junto a Bancos de Alimentos de Argentina.
+            Cada día, todo tiene que estar completo antes de las 23:59.
+            <strong className="text-text"> Si no se cumple, se ve en cámara.</strong>
+          </p>
         </ScrollReveal>
 
         {/* Suspense question */}
@@ -86,52 +91,24 @@ export function Mission() {
           </div>
         </ScrollReveal>
 
-        {/* The 3 Rules */}
-        <div className="mt-16">
-          <ScrollReveal>
-            <h3 className="text-center font-heading text-xl font-800 tracking-tight text-text sm:text-2xl">
-              Las 3 Reglas <span className="text-urgente">(innegociables)</span>
-            </h3>
-          </ScrollReveal>
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-3">
-            {rules.map((rule, i) => (
-              <ScrollReveal key={rule.number} delay={i * 100}>
-                <div className="tilt-card glow-card relative rounded-2xl border border-border bg-white p-6 sm:p-8">
-                  <div className="absolute -top-3 left-6 rounded-full bg-asfalto px-3 py-1 text-xs font-bold text-dorado tracking-wider">
-                    REGLA {rule.number}
-                  </div>
-                  <div className="mb-4 inline-flex rounded-xl bg-celeste/10 p-3 text-celeste-dark">
-                    {rule.icon}
-                  </div>
-                  <h4 className="font-heading text-lg font-800 text-text">
-                    {rule.title}
-                  </h4>
-                  <p className="mt-2 text-sm leading-relaxed text-text-secondary">
-                    {rule.description}
-                  </p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-
         {/* Stats strip */}
         <ScrollReveal>
           <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {[
-              { value: "23", label: "Provincias" },
-              { value: "23", label: "Días" },
-              { value: "10.000", label: "Kilómetros" },
-              { value: "100.000", label: "Platos" },
+              { value: 23, suffix: "", label: "Provincias" },
+              { value: 23, suffix: "", label: "Días" },
+              { value: 10000, suffix: "", label: "Kilómetros" },
+              { value: 100000, suffix: "", label: "Platos" },
             ].map((stat) => (
               <div
                 key={stat.label}
                 className="group rounded-2xl bg-asfalto p-5 text-center transition-all hover:bg-asfalto-mid sm:p-6"
               >
-                <div className="font-heading text-2xl font-900 text-dorado transition-transform group-hover:scale-110 sm:text-3xl">
-                  {stat.value}
-                </div>
+                <CountUp
+                  target={stat.value}
+                  suffix={stat.suffix}
+                  className="font-heading text-2xl font-900 text-dorado sm:text-3xl"
+                />
                 <div className="mt-1 text-xs font-medium tracking-wider text-white/50 uppercase">
                   {stat.label}
                 </div>

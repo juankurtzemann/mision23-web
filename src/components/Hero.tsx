@@ -50,8 +50,9 @@ export function Hero() {
       {/* Aurora animated background */}
       <div className="aurora-bg" />
 
-      {/* Grain overlay */}
-      <div className="grain absolute inset-0" />
+      {/* Orbit rings (decorative) */}
+      <div className="orbit-ring w-[500px] h-[500px] top-[-10%] left-[-10%]" />
+      <div className="orbit-ring w-[700px] h-[700px] bottom-[-20%] right-[-15%]" style={{ animationDelay: "2s", animationDuration: "8s" }} />
 
       {/* Radial vignette */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(30,45,77,0.4)_70%,rgba(30,45,77,0.8)_100%)]" />
@@ -82,7 +83,18 @@ export function Hero() {
           <span className="block text-5xl font-900 tracking-tight text-white sm:text-7xl md:text-8xl lg:text-9xl">
             MISIÓN
           </span>
-          <span className="block gradient-text-animated text-7xl font-900 tracking-tight sm:text-9xl md:text-[10rem] lg:text-[12rem] leading-none">
+          <span
+            className="block text-7xl font-900 tracking-tight sm:text-9xl md:text-[10rem] lg:text-[12rem] leading-none"
+            style={{
+              backgroundImage: "url(/images/juan-bandera.jpg)",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              filter: "brightness(1.3) contrast(1.1)",
+            }}
+          >
             23
           </span>
         </h1>

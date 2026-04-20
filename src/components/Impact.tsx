@@ -35,7 +35,7 @@ function AnimatedCounter({ target, duration = 2500 }: { target: number; duration
   }, [target, duration]);
 
   return (
-    <div ref={ref} className="font-heading text-5xl font-900 tabular-nums text-dorado sm:text-6xl md:text-7xl">
+    <div ref={ref} className="font-heading text-5xl font-900 tabular-nums text-dorado counter-glow sm:text-6xl md:text-7xl">
       {count.toLocaleString("es-AR")}
     </div>
   );
@@ -51,7 +51,7 @@ export function Impact() {
   }
 
   return (
-    <section id="donar" className="section-padding relative overflow-hidden bg-asfalto grain">
+    <section id="donar" className="section-padding relative overflow-hidden bg-asfalto">
       {/* Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[600px] w-[600px] rounded-full bg-dorado/5 blur-[180px]" />
 
@@ -114,7 +114,7 @@ export function Impact() {
 
           {/* Donate card */}
           <ScrollReveal delay={150}>
-            <div className="rounded-3xl border border-dorado/25 bg-gradient-to-b from-dorado/10 to-transparent p-8 sm:p-10">
+            <div className="border-beam rounded-3xl border border-dorado/25 bg-gradient-to-b from-dorado/10 to-transparent p-8 sm:p-10">
               <h3 className="font-heading text-xl font-800 text-white sm:text-2xl">
                 Donar es una transferencia
               </h3>
@@ -190,7 +190,7 @@ export function Impact() {
                   <img
                     src="/images/qr-donar.png"
                     alt="QR para donar a Misión 23"
-                    className="h-28 w-28 flex-shrink-0 rounded-lg bg-white p-1.5"
+                    className="zoom-hover h-28 w-28 flex-shrink-0 rounded-lg bg-white p-1.5"
                   />
                   <div>
                     <p className="text-sm font-bold text-white/70">

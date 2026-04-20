@@ -86,8 +86,9 @@ export function FoodBanks() {
         {/* Impact stats removed — data needs verification */}
 
         {/* How it works */}
+        <div className="mx-auto mt-16 max-w-md glow-line" />
         <ScrollReveal>
-          <h3 className="mt-16 text-center font-heading text-xl font-800 text-text sm:text-2xl">
+          <h3 className="mt-12 text-center font-heading text-xl font-800 text-text sm:text-2xl">
             Cómo funciona?
           </h3>
         </ScrollReveal>
@@ -95,7 +96,7 @@ export function FoodBanks() {
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
           {steps.map((step, i) => (
             <ScrollReveal key={step.number} delay={i * 100}>
-              <div className="relative rounded-2xl border border-dorado/15 bg-white p-6 text-center sm:p-8">
+              <div className="frosted-card relative rounded-2xl p-6 text-center sm:p-8">
                 {i < steps.length - 1 && (
                   <div className="absolute right-0 top-1/2 hidden h-0.5 w-6 translate-x-full bg-dorado/20 sm:block" />
                 )}
