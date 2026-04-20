@@ -24,11 +24,6 @@ export default function Home() {
         <Mission />
         <HorizontalRules />
         <Impact />
-        <ParallaxDivider
-          image="/images/juan-bandera.jpg"
-          alt="Juan con la bandera argentina"
-          text="10.000 km por delante."
-        />
         <RouteMap />
         <AboutJuan />
         <FoodBanks />

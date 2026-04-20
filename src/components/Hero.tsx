@@ -100,16 +100,17 @@ export function Hero() {
         </h1>
 
         {/* Hook */}
-        <p
-          className="mx-auto mt-6 max-w-2xl font-heading text-2xl font-800 text-white sm:text-3xl md:text-4xl"
-          style={{ animation: "fade-up 0.7s ease-out 0.3s both" }}
-        >
-          23 provincias. 23 días.{" "}
-          <span className="text-dorado">100.000 platos de comida.</span>
-        </p>
+        <div style={{ animation: "fade-up 0.7s ease-out 0.3s both" }}>
+          <p className="mx-auto mt-6 max-w-2xl font-heading text-2xl font-800 text-white sm:text-3xl md:text-4xl">
+            23 provincias. 23 días.
+          </p>
+          <p className="mx-auto mt-2 max-w-2xl font-heading text-2xl font-800 text-dorado sm:text-3xl md:text-4xl">
+            100.000 platos de comida.
+          </p>
+        </div>
 
         <p
-          className="mx-auto mt-4 max-w-lg text-lg font-semibold text-white/50 italic sm:text-xl"
+          className="mx-auto mt-4 max-w-lg text-lg font-800 text-white/50 italic sm:text-xl"
           style={{ animation: "fade-up 0.7s ease-out 0.45s both" }}
         >
           &ldquo;Es imposible&rdquo; me dijeron todos. Yo arranqué igual.

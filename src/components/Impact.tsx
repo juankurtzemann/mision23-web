@@ -45,7 +45,19 @@ export function Impact() {
   const [copied, setCopied] = useState(false);
 
   function copyAlias() {
-    navigator.clipboard.writeText(donationData.alias);
+    try {
+      navigator.clipboard.writeText(donationData.alias);
+    } catch {
+      // Fallback for non-HTTPS
+      const ta = document.createElement("textarea");
+      ta.value = donationData.alias;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }
@@ -190,7 +202,7 @@ export function Impact() {
                   <img
                     src="/images/qr-donar.png"
                     alt="QR para donar a Misión 23"
-                    className="zoom-hover h-28 w-28 flex-shrink-0 rounded-lg bg-white p-1.5"
+                    className="h-28 w-28 flex-shrink-0 rounded-lg bg-white p-1.5 cursor-pointer transition-all duration-300 hover:scale-[2.5] hover:shadow-2xl hover:shadow-black/50 hover:z-50 hover:relative"
                   />
                   <div>
                     <p className="text-sm font-bold text-white/70">
@@ -205,6 +217,7 @@ export function Impact() {
                   </div>
                 </div>
               </div>
+
             </div>
           </ScrollReveal>
         </div>
