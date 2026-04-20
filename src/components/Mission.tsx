@@ -97,7 +97,7 @@ export function Mission() {
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
             {rules.map((rule, i) => (
               <ScrollReveal key={rule.number} delay={i * 100}>
-                <div className="glow-card relative rounded-2xl border border-border bg-white p-6 sm:p-8">
+                <div className="tilt-card glow-card relative rounded-2xl border border-border bg-white p-6 sm:p-8">
                   <div className="absolute -top-3 left-6 rounded-full bg-asfalto px-3 py-1 text-xs font-bold text-dorado tracking-wider">
                     REGLA {rule.number}
                   </div>
@@ -127,9 +127,9 @@ export function Mission() {
             ].map((stat) => (
               <div
                 key={stat.label}
-                className="rounded-2xl bg-asfalto p-5 text-center sm:p-6"
+                className="group rounded-2xl bg-asfalto p-5 text-center transition-all hover:bg-asfalto-mid sm:p-6"
               >
-                <div className="font-heading text-2xl font-900 text-dorado sm:text-3xl">
+                <div className="font-heading text-2xl font-900 text-dorado transition-transform group-hover:scale-110 sm:text-3xl">
                   {stat.value}
                 </div>
                 <div className="mt-1 text-xs font-medium tracking-wider text-white/50 uppercase">

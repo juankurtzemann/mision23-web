@@ -6,3 +6,4 @@ out/
 next-env.d.ts
 argentina-raw.svg
 province-paths.ts
+.vercel

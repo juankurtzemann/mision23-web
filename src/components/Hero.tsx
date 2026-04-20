@@ -46,36 +46,48 @@ export function Hero() {
   const countdown = useCountdown(MISSION_START);
 
   return (
-    <section className="grain relative flex min-h-screen items-center justify-center overflow-hidden bg-asfalto">
-      {/* Dramatic background layers */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-surface-dark via-asfalto to-asfalto-mid" />
-        <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 h-[700px] w-[900px] rounded-full bg-dorado/6 blur-[150px]" />
-        <div className="absolute bottom-[-10%] left-[-10%] h-[500px] w-[500px] rounded-full bg-celeste/4 blur-[120px]" />
-        <div className="absolute top-[20%] right-[-5%] h-[300px] w-[300px] rounded-full bg-urgente/3 blur-[100px]" />
-      </div>
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-asfalto">
+      {/* Aurora animated background */}
+      <div className="aurora-bg" />
 
-      {/* Dot grid pattern */}
+      {/* Grain overlay */}
+      <div className="grain absolute inset-0" />
+
+      {/* Radial vignette */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(30,45,77,0.4)_70%,rgba(30,45,77,0.8)_100%)]" />
+
+      {/* Dot grid */}
       <div
         className="absolute inset-0 opacity-[0.04]"
         style={{
-          backgroundImage: "radial-gradient(rgba(255,255,255,0.3) 1px, transparent 1px)",
-          backgroundSize: "30px 30px",
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.4) 1px, transparent 1px)",
+          backgroundSize: "24px 24px",
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
+        {/* Urgency badge */}
+        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-urgente/40 bg-urgente/10 px-4 py-1.5 animate-fade-in">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-urgente opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-urgente" />
+          </span>
+          <span className="text-xs font-bold tracking-wider text-urgente/90 uppercase">
+            El reloj ya está corriendo
+          </span>
+        </div>
+
         {/* Main title */}
         <h1 className="animate-fade-up font-heading text-shadow-hero">
           <span className="block text-5xl font-900 tracking-tight text-white sm:text-7xl md:text-8xl lg:text-9xl">
             MISIÓN
           </span>
-          <span className="block gradient-text-gold text-7xl font-900 tracking-tight sm:text-9xl md:text-[10rem] lg:text-[12rem] leading-none">
+          <span className="block gradient-text-animated text-7xl font-900 tracking-tight sm:text-9xl md:text-[10rem] lg:text-[12rem] leading-none">
             23
           </span>
         </h1>
 
-        {/* Hook — BIG and BOLD */}
+        {/* Hook */}
         <p
           className="mx-auto mt-6 max-w-2xl font-heading text-2xl font-800 text-white sm:text-3xl md:text-4xl"
           style={{ animation: "fade-up 0.7s ease-out 0.3s both" }}
@@ -90,17 +102,6 @@ export function Hero() {
         >
           &ldquo;Es imposible&rdquo; me dijeron todos. Yo arranqué igual.
         </p>
-
-        {/* Urgency badge */}
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-urgente/40 bg-urgente/10 px-4 py-1.5" style={{ animation: "fade-up 0.7s ease-out 0.5s both" }}>
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-urgente opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-urgente" />
-          </span>
-          <span className="text-xs font-bold tracking-wider text-urgente/90 uppercase">
-            El reloj ya está corriendo
-          </span>
-        </div>
 
         {/* Countdown */}
         <div
