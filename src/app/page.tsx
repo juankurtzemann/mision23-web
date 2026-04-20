@@ -1,0 +1,35 @@
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { Marquee } from "@/components/Marquee";
+import { Mission } from "@/components/Mission";
+import { Impact } from "@/components/Impact";
+import { RouteMap } from "@/components/RouteMap";
+import { AboutJuan } from "@/components/AboutJuan";
+import { FoodBanks } from "@/components/FoodBanks";
+import { Flag } from "@/components/Flag";
+import { Sponsors } from "@/components/Sponsors";
+import { FAQ } from "@/components/FAQ";
+import { Footer } from "@/components/Footer";
+import { ProgressBar } from "@/components/ProgressBar";
+
+export default function Home() {
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Marquee />
+        <Mission />
+        <Impact />
+        <RouteMap />
+        <AboutJuan />
+        <FoodBanks />
+        <Flag />
+        <Sponsors />
+        <FAQ />
+      </main>
+      <Footer />
+      <ProgressBar />
+    </>
+  );
+}
