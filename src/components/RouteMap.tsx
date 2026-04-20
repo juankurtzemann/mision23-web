@@ -142,19 +142,19 @@ export function RouteMap() {
                 );
               })}
 
-              {/* Pulsing start marker */}
-              <circle cx={150} cy={792} r={4} fill="#4a9cd9">
+              {/* Pulsing start marker — Ushuaia */}
+              <circle cx={133} cy={787} r={4} fill="#4a9cd9">
                 <animate attributeName="r" values="4;8;4" dur="2s" repeatCount="indefinite" />
                 <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" />
               </circle>
-              <circle cx={150} cy={792} r={3} fill="#4a9cd9" />
+              <circle cx={133} cy={787} r={3} fill="#4a9cd9" />
 
-              {/* Pulsing end marker */}
-              <circle cx={272} cy={295} r={4} fill="#e8a90e">
+              {/* Pulsing end marker — Rosario */}
+              <circle cx={238} cy={225} r={4} fill="#e8a90e">
                 <animate attributeName="r" values="4;8;4" dur="2s" repeatCount="indefinite" begin="0.5s" />
                 <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite" begin="0.5s" />
               </circle>
-              <circle cx={272} cy={295} r={3} fill="#e8a90e" />
+              <circle cx={238} cy={225} r={3} fill="#e8a90e" />
             </svg>
 
             {/* Hover tooltip */}

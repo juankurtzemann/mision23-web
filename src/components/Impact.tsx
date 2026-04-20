@@ -45,21 +45,25 @@ export function Impact() {
   const [copied, setCopied] = useState(false);
 
   function copyAlias() {
-    try {
-      navigator.clipboard.writeText(donationData.alias);
-    } catch {
-      // Fallback for non-HTTPS
+    const text = donationData.alias;
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      });
+    } else {
       const ta = document.createElement("textarea");
-      ta.value = donationData.alias;
+      ta.value = text;
       ta.style.position = "fixed";
-      ta.style.opacity = "0";
+      ta.style.left = "-9999px";
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   }
 
   return (

@@ -21,8 +21,8 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
-        <Mission />
         <HorizontalRules />
+        <Mission />
         <Impact />
         <RouteMap />
         <AboutJuan />
