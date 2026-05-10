@@ -49,7 +49,7 @@ export function HorizontalRules() {
     <div ref={containerRef} className="relative bg-surface" style={{ height: "250vh" }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h3 className="text-center font-heading text-xl font-800 tracking-tight text-text sm:text-2xl">
+          <h3 className="text-center font-heading text-3xl font-900 tracking-tight text-text sm:text-4xl md:text-5xl">
             Las 3 Reglas <span className="text-urgente">(innegociables)</span>
           </h3>
         </div>

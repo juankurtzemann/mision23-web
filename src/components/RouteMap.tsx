@@ -9,6 +9,7 @@ export function RouteMap() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [clicks, setClicks] = useState<Record<string, number>>({});
   const [easterEgg, setEasterEgg] = useState<string | null>(null);
+  const [clickPos, setClickPos] = useState<{ x: number; y: number } | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
 
   // 3D tilt on mouse move
@@ -47,10 +48,10 @@ export function RouteMap() {
   }
 
   const easterEggMessages: Record<string, string> = {
-    "Buenos Aires": "Aguante el fernet... ah no, eso es Córdoba",
-    "Córdoba": "Fernet y Coca. No se discute.",
+    "Buenos Aires": "Capital del asado, la pizza y el caos. En ese orden.",
+    "Córdoba": "Culiá, las sierras no se negocian.",
     "Santa Fe": "Acá empieza y termina todo. Vamo' Rosario.",
-    "Mendoza": "Vino a las 10am? No juzgamos.",
+    "Mendoza": "El Aconcagua te mira desde arriba. Literalmente.",
     "Tucumán": "13 repulgues o no es empanada.",
     "Misiones": "La garganta del diablo te espera...",
     "Tierra del Fuego": "Fin del mundo. Principio de la misión.",
@@ -69,6 +70,7 @@ export function RouteMap() {
     "Santiago del Estero": "Chacarera y empanadas. La madre de todo.",
     "San Luis": "El secreto mejor guardado de Argentina.",
     "Río Negro": "Bariloche es solo el principio.",
+    "Santa Cruz": "Glaciar Perito Moreno. No necesita explicación.",
   };
 
   return (
@@ -136,7 +138,17 @@ export function RouteMap() {
                     filter={isEaster ? "url(#glow-big)" : isHovered ? "url(#glow)" : undefined}
                     onMouseEnter={() => setHovered(name)}
                     onMouseLeave={() => setHovered(null)}
-                    onClick={() => handleClick(name)}
+                    onClick={(e) => {
+                      const svg = svgRef.current;
+                      if (svg) {
+                        const rect = svg.getBoundingClientRect();
+                        setClickPos({
+                          x: e.clientX - rect.left,
+                          y: e.clientY - rect.top,
+                        });
+                      }
+                      handleClick(name);
+                    }}
                     style={{ transition: "all 0.3s ease" }}
                   />
                 );
@@ -167,10 +179,16 @@ export function RouteMap() {
               </div>
             )}
 
-            {/* Easter egg toast */}
-            {easterEgg && easterEggMessages[easterEgg] && (
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl bg-dorado px-5 py-3 shadow-xl animate-scale-in">
-                <p className="text-sm font-bold text-asfalto text-center">
+            {/* Easter egg toast — appears near click position */}
+            {easterEgg && easterEggMessages[easterEgg] && clickPos && (
+              <div
+                className="absolute z-10 max-w-[200px] rounded-xl bg-dorado px-4 py-2.5 shadow-xl animate-scale-in pointer-events-none"
+                style={{
+                  left: `${Math.min(clickPos.x, (svgRef.current?.getBoundingClientRect().width ?? 300) - 210)}px`,
+                  top: `${clickPos.y - 50}px`,
+                }}
+              >
+                <p className="text-xs font-bold text-asfalto leading-snug">
                   {easterEggMessages[easterEgg]}
                 </p>
               </div>

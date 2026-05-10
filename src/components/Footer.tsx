@@ -1,5 +1,7 @@
 "use client";
 
+import { TIERS, TIER_ORDER, visibleSponsors, type Sponsor, type SponsorTier } from "@/lib/sponsors";
+
 const socials = [
   {
     name: "Instagram",
@@ -43,9 +45,89 @@ const socials = [
   },
 ];
 
+const FOOTER_LOGO_HEIGHT: Record<SponsorTier, string> = {
+  platino: "h-[67px]",
+  oro: "h-6",
+  plata: "h-8",
+  bronce: "h-7",
+  amigos: "h-5",
+};
+
+const FOOTER_MAX_WIDTH: Record<SponsorTier, string> = {
+  platino: "max-w-[192px]",
+  oro: "max-w-[110px]",
+  plata: "max-w-[120px]",
+  bronce: "max-w-[110px]",
+  amigos: "max-w-[80px]",
+};
+
+const FOOTER_ROW_GAP: Record<SponsorTier, string> = {
+  platino: "gap-x-12 sm:gap-x-20",
+  oro: "gap-x-10 sm:gap-x-14",
+  plata: "gap-x-8 sm:gap-x-10",
+  bronce: "gap-x-7 sm:gap-x-9",
+  amigos: "gap-x-6 sm:gap-x-8",
+};
+
+function FooterSponsorChip({ sponsor }: { sponsor: Sponsor }) {
+  const heightClass = FOOTER_LOGO_HEIGHT[sponsor.tier];
+  const maxWidthClass = FOOTER_MAX_WIDTH[sponsor.tier];
+  const inner = sponsor.logo ? (
+    <img
+      src={sponsor.logo}
+      alt={sponsor.name}
+      className={`${heightClass} ${maxWidthClass} object-contain opacity-70 transition-opacity hover:opacity-100`}
+      style={sponsor.logoScale ? { transform: `scale(${sponsor.logoScale})` } : undefined}
+      loading="lazy"
+    />
+  ) : (
+    <span className="font-heading text-xs font-800 text-white/55 transition-colors hover:text-white/85">
+      {sponsor.name}
+    </span>
+  );
+  if (sponsor.href) {
+    return (
+      <a href={sponsor.href} target="_blank" rel="noopener noreferrer">
+        {inner}
+      </a>
+    );
+  }
+  return <div>{inner}</div>;
+}
+
 export function Footer() {
+  const visible = visibleSponsors();
+  const grouped = TIER_ORDER
+    .map((tier) => ({ tier, list: visible.filter((s) => s.tier === tier) }))
+    .filter((g) => g.list.length > 0);
+
   return (
     <footer className="bg-asfalto">
+      {/* Sponsors wall — grouped by tier */}
+      {grouped.length > 0 && (
+        <div className="border-b border-white/10">
+          <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+            <p className="text-center text-sm text-white/40">
+              Gracias a las marcas que hacen posible la travesía
+            </p>
+            <div className="mt-8 space-y-7">
+              {grouped.map(({ tier, list }) => (
+                <div key={tier} className="flex flex-col items-center gap-3">
+                  <span className="font-heading text-[9px] font-800 tracking-[0.3em] text-white/30">
+                    {TIERS[tier].label.toUpperCase()}
+                  </span>
+                  <div className={`flex flex-wrap items-center justify-center gap-y-4 ${FOOTER_ROW_GAP[tier]}`}>
+                    {list.map((s) => (
+                      <FooterSponsorChip key={s.id} sponsor={s} />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Social strip */}
       <div className="border-b border-white/10">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">

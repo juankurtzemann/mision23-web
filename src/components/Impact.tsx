@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ScrollReveal } from "./ScrollReveal";
-import { TOTAL_MEALS_GOAL, donationData } from "@/lib/provinces";
+import { TOTAL_MEALS_GOAL, CURRENT_PLATES, donationData } from "@/lib/provinces";
 
 function AnimatedCounter({ target, duration = 2500 }: { target: number; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -41,28 +41,85 @@ function AnimatedCounter({ target, duration = 2500 }: { target: number; duration
   );
 }
 
+const FULL_DATA_BLOCK = `BAR
+Titular: Asociacion Civil BAR
+Alias: ${donationData.alias.toLowerCase()}
+CUIT: ${donationData.cuit}
+${donationData.bank}
+CBU: ${donationData.cbu}`;
+
+/**
+ * Copy text to clipboard. Tries the legacy execCommand path first because it
+ * always runs synchronously inside the user-gesture context (which the modern
+ * Clipboard API can lose if anything microtask-y happens before the await),
+ * and falls back to navigator.clipboard if execCommand is unsupported.
+ */
+function copyToClipboardSync(text: string): boolean {
+  // Path 1: temporary textarea + execCommand (synchronous, preserves user gesture)
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.contentEditable = "true";
+    ta.style.position = "fixed";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
+    ta.style.padding = "0";
+    ta.style.border = "none";
+    ta.style.outline = "none";
+    ta.style.boxShadow = "none";
+    ta.style.background = "transparent";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+
+    const range = document.createRange();
+    range.selectNodeContents(ta);
+    const sel = window.getSelection();
+    sel?.removeAllRanges();
+    sel?.addRange(range);
+    ta.setSelectionRange(0, text.length);
+    ta.select();
+
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    sel?.removeAllRanges();
+    if (ok) return true;
+  } catch (err) {
+    console.warn("[copy] execCommand failed:", err);
+  }
+
+  // Path 2: modern Clipboard API as last resort (fire-and-forget so we still
+  // return a "succeeded" feedback to the user even if the browser pops a
+  // permission prompt)
+  if (typeof navigator !== "undefined" && navigator.clipboard) {
+    navigator.clipboard.writeText(text).catch((err) => {
+      console.warn("[copy] navigator.clipboard.writeText failed:", err);
+    });
+    return true;
+  }
+
+  return false;
+}
+
 export function Impact() {
-  const [copied, setCopied] = useState(false);
+  const [aliasCopied, setAliasCopied] = useState(false);
+  const [dataCopied, setDataCopied] = useState(false);
 
   function copyAlias() {
-    const text = donationData.alias;
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => {
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      });
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.left = "-9999px";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+    const ok = copyToClipboardSync(donationData.alias);
+    if (ok) {
+      setAliasCopied(true);
+      setTimeout(() => setAliasCopied(false), 2000);
+    }
+  }
+
+  function copyAllData() {
+    const ok = copyToClipboardSync(FULL_DATA_BLOCK);
+    if (ok) {
+      setDataCopied(true);
+      setTimeout(() => setDataCopied(false), 2000);
     }
   }
 
@@ -108,10 +165,10 @@ export function Impact() {
                     Llevamos
                   </p>
                   <div className="mt-1 font-heading text-3xl font-900 text-dorado">
-                    450
+                    {CURRENT_PLATES.toLocaleString("es-AR")}
                   </div>
                   <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full rounded-full bg-gradient-to-r from-dorado to-dorado-light" style={{ width: "0.45%" }} />
+                    <div className="h-full rounded-full bg-gradient-to-r from-dorado to-dorado-light" style={{ width: `${(CURRENT_PLATES / TOTAL_MEALS_GOAL * 100).toFixed(2)}%` }} />
                   </div>
                   <p className="mt-2 text-xs text-white/25">
                     1 plato &asymp; $1.000 ARS
@@ -152,7 +209,7 @@ export function Impact() {
                   </div>
                 </div>
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-dorado/20 text-dorado transition-colors group-hover:bg-dorado group-hover:text-asfalto">
-                  {copied ? (
+                  {aliasCopied ? (
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
@@ -163,9 +220,9 @@ export function Impact() {
                   )}
                 </div>
               </button>
-              {copied && (
+              {aliasCopied && (
                 <p className="mt-2 text-center text-sm font-bold text-dorado animate-fade-in">
-                  Copiado!
+                  Alias copiado!
                 </p>
               )}
 
@@ -188,6 +245,28 @@ export function Impact() {
                   <span className="font-mono text-xs text-white/60">{donationData.cbu}</span>
                 </div>
               </div>
+
+              {/* Copy all data */}
+              <button
+                onClick={copyAllData}
+                className="group mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white/70 transition-all hover:border-white/20 hover:bg-white/10 hover:text-white active:scale-[0.99]"
+              >
+                {dataCopied ? (
+                  <>
+                    <svg className="h-4 w-4 text-dorado" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                    <span className="font-bold text-dorado">Datos copiados!</span>
+                  </>
+                ) : (
+                  <>
+                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9.75a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                    </svg>
+                    Copiar todos los datos
+                  </>
+                )}
+              </button>
 
               {/* Trust badge */}
               <div className="mt-6 flex items-start gap-3 rounded-xl border border-celeste/20 bg-celeste/5 p-4">

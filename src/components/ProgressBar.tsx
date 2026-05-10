@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { TOTAL_MEALS_GOAL } from "@/lib/provinces";
-
-const CURRENT_PLATES = 450;
+import { TOTAL_MEALS_GOAL, CURRENT_PLATES } from "@/lib/provinces";
 
 const realDonations = [
   { name: "Anónimo", plates: 100 },

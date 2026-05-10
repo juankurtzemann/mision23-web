@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { MISSION_START } from "@/lib/provinces";
+import { HeroSponsorRail } from "./HeroSponsorRail";
 
 function useCountdown(target: string) {
   const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -162,6 +163,9 @@ export function Hero() {
           </a>
         </div>
       </div>
+
+      {/* Vertical sponsor rail (desktop only) */}
+      <HeroSponsorRail />
 
       {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
