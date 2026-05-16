@@ -1,29 +1,68 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MISSION_START } from "@/lib/provinces";
+import { MISSION_START, MISSION_END } from "@/lib/provinces";
 import { HeroSponsorRail } from "./HeroSponsorRail";
 
-function useCountdown(target: string) {
-  const [time, setTime] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+const TOTAL_DAYS = 23;
+
+type MissionStatus =
+  | { phase: "pre"; daysUntil: number; hours: number; minutes: number; seconds: number }
+  | { phase: "active"; day: number; hours: number; minutes: number; seconds: number }
+  | { phase: "done" };
+
+/**
+ * Mission timer.
+ * - Pre-mission (now < MISSION_START): countdown to start.
+ * - Active (MISSION_START <= now <= MISSION_END): current day number (1..23)
+ *   plus countdown to 23:59 of the current day.
+ * - Done (now > MISSION_END): completed.
+ */
+function useMissionStatus(): MissionStatus {
+  const [status, setStatus] = useState<MissionStatus>({ phase: "pre", daysUntil: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    function calc() {
-      const diff = new Date(target).getTime() - Date.now();
-      if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    function calc(): MissionStatus {
+      const startMs = new Date(MISSION_START).getTime();
+      const endMs = new Date(MISSION_END).getTime();
+      const now = Date.now();
+
+      if (now < startMs) {
+        const diff = startMs - now;
+        return {
+          phase: "pre",
+          daysUntil: Math.floor(diff / 86400000),
+          hours: Math.floor((diff % 86400000) / 3600000),
+          minutes: Math.floor((diff % 3600000) / 60000),
+          seconds: Math.floor((diff % 60000) / 1000),
+        };
+      }
+
+      if (now > endMs) {
+        return { phase: "done" };
+      }
+
+      // Day number: floor((now - start) / 1 day) + 1, clamped to [1, TOTAL_DAYS]
+      const day = Math.min(TOTAL_DAYS, Math.floor((now - startMs) / 86400000) + 1);
+
+      // Countdown to end of current mission day (23:59 local of day N)
+      const endOfTodayMs = startMs + day * 86400000 - 60000; // (start of day N+1) - 1 minute
+      const diff = Math.max(0, endOfTodayMs - now);
       return {
-        days: Math.floor(diff / 86400000),
-        hours: Math.floor((diff % 86400000) / 3600000),
+        phase: "active",
+        day,
+        hours: Math.floor(diff / 3600000),
         minutes: Math.floor((diff % 3600000) / 60000),
         seconds: Math.floor((diff % 60000) / 1000),
       };
     }
-    setTime(calc());
-    const id = setInterval(() => setTime(calc()), 1000);
-    return () => clearInterval(id);
-  }, [target]);
 
-  return time;
+    setStatus(calc());
+    const id = setInterval(() => setStatus(calc()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  return status;
 }
 
 function CountdownUnit({ value, label }: { value: number; label: string }) {
@@ -43,8 +82,28 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
   );
 }
 
+function DayBadge({ day }: { day: number }) {
+  return (
+    <div className="flex flex-col items-center">
+      <div className="shimmer-border">
+        <div className="relative flex flex-col items-center justify-center rounded-[2rem] bg-dorado/10 border border-dorado/30 px-10 py-5 sm:px-14 sm:py-7">
+          <span className="font-heading text-[10px] font-800 tracking-[0.32em] text-dorado/70 uppercase">
+            Día
+          </span>
+          <span className="font-heading text-6xl font-900 tabular-nums text-dorado sm:text-7xl md:text-8xl leading-none mt-1">
+            {day}
+          </span>
+          <span className="mt-2 font-heading text-xs font-800 tracking-[0.28em] text-white/45 uppercase">
+            de {TOTAL_DAYS}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function Hero() {
-  const countdown = useCountdown(MISSION_START);
+  const status = useMissionStatus();
 
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-asfalto">
@@ -110,33 +169,60 @@ export function Hero() {
           </p>
         </div>
 
-        <p
-          className="mx-auto mt-4 max-w-lg text-lg font-800 text-white/50 italic sm:text-xl"
-          style={{ animation: "fade-up 0.7s ease-out 0.45s both" }}
-        >
-          &ldquo;Es imposible&rdquo; me dijeron todos. Yo arranqué igual.
-        </p>
-
-        {/* Countdown */}
+        {/* Mission status: day badge + countdown to end-of-day */}
         <div
-          className="mt-10 flex items-center justify-center gap-3 sm:gap-5"
+          className="mt-10 flex flex-col items-center gap-6"
           style={{ animation: "fade-up 0.7s ease-out 0.6s both" }}
         >
-          <CountdownUnit value={countdown.days} label="días" />
-          <span className="mt-[-1.5rem] text-2xl font-bold text-white/15">:</span>
-          <CountdownUnit value={countdown.hours} label="horas" />
-          <span className="mt-[-1.5rem] text-2xl font-bold text-white/15">:</span>
-          <CountdownUnit value={countdown.minutes} label="min" />
-          <span className="mt-[-1.5rem] text-2xl font-bold text-white/15">:</span>
-          <CountdownUnit value={countdown.seconds} label="seg" />
-        </div>
+          {status.phase === "pre" && (
+            <>
+              <div className="flex items-center justify-center gap-3 sm:gap-5">
+                <CountdownUnit value={status.daysUntil} label="días" />
+                <span className="mt-[-1.5rem] text-2xl font-bold text-white/15">:</span>
+                <CountdownUnit value={status.hours} label="horas" />
+                <span className="mt-[-1.5rem] text-2xl font-bold text-white/15">:</span>
+                <CountdownUnit value={status.minutes} label="min" />
+                <span className="mt-[-1.5rem] text-2xl font-bold text-white/15">:</span>
+                <CountdownUnit value={status.seconds} label="seg" />
+              </div>
+              <p className="text-xs font-bold text-white/25 tracking-widest uppercase">
+                Faltan para arrancar &middot; Ushuaia &rarr; Rosario
+              </p>
+            </>
+          )}
 
-        <p
-          className="mt-4 text-xs font-bold text-white/25 tracking-widest uppercase"
-          style={{ animation: "fade-up 0.7s ease-out 0.7s both" }}
-        >
-          Ushuaia &rarr; Rosario &middot; 16 de mayo 2026
-        </p>
+          {status.phase === "active" && (
+            <>
+              <DayBadge day={status.day} />
+              <div className="flex flex-col items-center gap-2">
+                <p className="text-[10px] font-bold text-white/30 tracking-[0.28em] uppercase">
+                  Quedan hoy
+                </p>
+                <div className="flex items-center justify-center gap-2 sm:gap-3">
+                  <CountdownUnit value={status.hours} label="horas" />
+                  <span className="mt-[-1.5rem] text-2xl font-bold text-white/15">:</span>
+                  <CountdownUnit value={status.minutes} label="min" />
+                  <span className="mt-[-1.5rem] text-2xl font-bold text-white/15">:</span>
+                  <CountdownUnit value={status.seconds} label="seg" />
+                </div>
+              </div>
+            </>
+          )}
+
+          {status.phase === "done" && (
+            <div className="flex flex-col items-center gap-3 rounded-3xl border border-dorado/40 bg-dorado/10 px-10 py-8 sm:px-14 sm:py-10">
+              <span className="font-heading text-[10px] font-800 tracking-[0.32em] text-dorado/70 uppercase">
+                Misión completada
+              </span>
+              <span className="font-heading text-5xl font-900 text-dorado sm:text-6xl">
+                23/23
+              </span>
+              <span className="font-heading text-xs font-800 tracking-[0.28em] text-white/45 uppercase">
+                Ushuaia &rarr; Rosario
+              </span>
+            </div>
+          )}
+        </div>
 
         {/* CTAs */}
         <div
