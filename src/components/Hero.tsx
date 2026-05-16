@@ -86,14 +86,14 @@ function DayBadge({ day }: { day: number }) {
   return (
     <div className="flex flex-col items-center">
       <div className="shimmer-border">
-        <div className="relative flex flex-col items-center justify-center rounded-[2rem] bg-dorado/10 border border-dorado/30 px-10 py-5 sm:px-14 sm:py-7">
+        <div className="relative flex flex-col items-center justify-center rounded-[1.75rem] bg-dorado/10 border border-dorado/30 px-8 py-4 sm:px-12 sm:py-5">
           <span className="font-heading text-[10px] font-800 tracking-[0.32em] text-dorado/70 uppercase">
             Día
           </span>
-          <span className="font-heading text-6xl font-900 tabular-nums text-dorado sm:text-7xl md:text-8xl leading-none mt-1">
+          <span className="font-heading text-5xl font-900 tabular-nums text-dorado sm:text-6xl md:text-7xl leading-none mt-1">
             {day}
           </span>
-          <span className="mt-2 font-heading text-xs font-800 tracking-[0.28em] text-white/45 uppercase">
+          <span className="mt-1.5 font-heading text-[10px] font-800 tracking-[0.28em] text-white/45 uppercase">
             de {TOTAL_DAYS}
           </span>
         </div>
@@ -169,9 +169,34 @@ export function Hero() {
           </p>
         </div>
 
+        {/* CTAs — above the fold */}
+        <div
+          className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4"
+          style={{ animation: "fade-up 0.7s ease-out 0.45s both" }}
+        >
+          <a
+            href="#donar"
+            className="animate-glow group relative inline-flex items-center gap-2 rounded-full bg-dorado px-8 py-4 text-base font-bold text-asfalto transition-all hover:bg-dorado-light active:scale-95"
+          >
+            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            Donar platos
+          </a>
+          <a
+            href="#mision"
+            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-base font-medium text-white transition-all hover:border-white/40 hover:bg-white/5 active:scale-95"
+          >
+            Qué es esto?
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+        </div>
+
         {/* Mission status: day badge + countdown to end-of-day */}
         <div
-          className="mt-10 flex flex-col items-center gap-6"
+          className="mt-7 flex flex-col items-center gap-4"
           style={{ animation: "fade-up 0.7s ease-out 0.6s both" }}
         >
           {status.phase === "pre" && (
@@ -224,30 +249,6 @@ export function Hero() {
           )}
         </div>
 
-        {/* CTAs */}
-        <div
-          className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
-          style={{ animation: "fade-up 0.7s ease-out 0.8s both" }}
-        >
-          <a
-            href="#donar"
-            className="animate-glow group relative inline-flex items-center gap-2 rounded-full bg-dorado px-8 py-4 text-base font-bold text-asfalto transition-all hover:bg-dorado-light active:scale-95"
-          >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-            </svg>
-            Donar platos
-          </a>
-          <a
-            href="#mision"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-8 py-4 text-base font-medium text-white transition-all hover:border-white/40 hover:bg-white/5 active:scale-95"
-          >
-            Qué es esto?
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
-        </div>
       </div>
 
       {/* Vertical sponsor rail (desktop only) */}
