@@ -178,6 +178,7 @@ h1, h2, h3, h4, h5, h6 {
   animation: shimmer-border 3s ease-in-out infinite;
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none; /* don't intercept clicks on children */
 }
 
 /* ═══ 5. SPOTLIGHT CARD (cursor glow on hover) ═══ */
@@ -209,6 +210,7 @@ h1, h2, h3, h4, h5, h6 {
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   animation: shimmer-border 3s linear infinite;
+  pointer-events: none; /* CRITICAL: don't intercept clicks on children (e.g. the copy buttons inside) */
 }
 
 /* ═══ 7. GLOW LINE SEPARATOR ═══ */
