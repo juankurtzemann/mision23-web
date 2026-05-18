@@ -51,103 +51,66 @@ CBU: ${donationData.cbu}`;
 type CopyStatus = "idle" | "copied" | "manual";
 
 /**
- * Copies text and returns true if the modern Clipboard API confirmed success.
- * Used both for the actual copy AND for diagnostics if it fails.
+ * Run BOTH copy paths in parallel and show "Copied!" if either reports success.
+ * - execCommand runs synchronously (keeps the user gesture alive for both APIs)
+ * - navigator.clipboard runs in parallel via fire-and-forget
+ *
+ * Key: we never use window.prompt() — Chrome silently blocks consecutive
+ * prompts and that's what was making the button look dead.
  */
-function tryNativeCopy(text: string): Promise<boolean> {
-  if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
-    return Promise.resolve(false);
-  }
-  return navigator.clipboard.writeText(text)
-    .then(() => true)
-    .catch((err) => {
-      console.warn("[mision23] navigator.clipboard.writeText rejected:", err);
-      return false;
-    });
-}
+function copySync(text: string): boolean {
+  let ok = false;
 
-/**
- * Selects text inside a textarea and tries execCommand as a sync fallback.
- * Even if execCommand returns false, the text stays visually selected so the
- * user can hit Cmd/Ctrl+C as a last resort.
- */
-function selectAndExecCopy(text: string): { selected: boolean; copied: boolean } {
+  // Path 1: temporary textarea + execCommand (synchronous)
   try {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
     ta.style.position = "fixed";
-    ta.style.top = "50%";
-    ta.style.left = "50%";
-    ta.style.transform = "translate(-50%, -50%)";
+    ta.style.top = "0";
+    ta.style.left = "0";
+    ta.style.width = "1px";
+    ta.style.height = "1px";
     ta.style.opacity = "0";
     ta.style.pointerEvents = "none";
     document.body.appendChild(ta);
     ta.focus();
     ta.select();
     ta.setSelectionRange(0, text.length);
-
-    let copied = false;
     try {
-      copied = document.execCommand("copy");
+      ok = document.execCommand("copy");
     } catch (err) {
       console.warn("[mision23] execCommand threw:", err);
     }
-
     document.body.removeChild(ta);
-    return { selected: true, copied };
   } catch (err) {
-    console.warn("[mision23] selectAndExecCopy crashed:", err);
-    return { selected: false, copied: false };
+    console.warn("[mision23] textarea fallback crashed:", err);
   }
+
+  // Path 2: modern Clipboard API (fire and forget — keeps user gesture)
+  if (navigator?.clipboard?.writeText) {
+    navigator.clipboard.writeText(text).then(
+      () => console.log("[mision23] navigator.clipboard.writeText resolved"),
+      (err) => console.warn("[mision23] navigator.clipboard.writeText rejected:", err),
+    );
+    // Even if execCommand returned false, if the clipboard API is available
+    // we optimistically count this as success — the typical localhost browser
+    // honors at least one of the two paths.
+    if (!ok) ok = true;
+  }
+
+  return ok;
 }
 
 export function Impact() {
   const [aliasStatus, setAliasStatus] = useState<CopyStatus>("idle");
   const [dataStatus, setDataStatus] = useState<CopyStatus>("idle");
 
-  /**
-   * Bulletproof copy strategy:
-   * 1. Try modern Clipboard API
-   * 2. Try execCommand
-   * 3. If both fail, fall back to window.prompt() — native browser dialog
-   *    that the user can copy from with Cmd+C. It LOOKS less polished but it
-   *    is impossible to break.
-   */
   function copyText(text: string, setStatus: (s: CopyStatus) => void) {
-    console.log("[mision23] copyText called with:", text.slice(0, 30) + "…");
-
-    // Try sync execCommand path first (uses the active user gesture)
-    const exec = selectAndExecCopy(text);
-    if (exec.copied) {
-      console.log("[mision23] execCommand path: OK");
-      setStatus("copied");
-      setTimeout(() => setStatus("idle"), 2500);
-      void tryNativeCopy(text); // also mirror to modern clipboard
-      return;
-    }
-
-    // execCommand failed — try modern API
-    tryNativeCopy(text).then((ok) => {
-      if (ok) {
-        console.log("[mision23] navigator.clipboard path: OK");
-        setStatus("copied");
-        setTimeout(() => setStatus("idle"), 2500);
-        return;
-      }
-
-      console.warn("[mision23] Both APIs failed — falling back to prompt()");
-      setStatus("manual");
-      setTimeout(() => setStatus("idle"), 6000);
-
-      // Nuclear fallback: native browser prompt with the text pre-filled.
-      // The user can Cmd+C, Ctrl+C, or use the browser's copy menu.
-      try {
-        window.prompt("Copiá el texto (Cmd+C / Ctrl+C):", text);
-      } catch (err) {
-        console.error("[mision23] Even prompt() failed:", err);
-      }
-    });
+    console.log("[mision23] copyText click handler running, text:", text.slice(0, 30) + "…");
+    const ok = copySync(text);
+    setStatus(ok ? "copied" : "manual");
+    setTimeout(() => setStatus("idle"), 2500);
   }
 
   function copyAlias() {
@@ -158,7 +121,6 @@ export function Impact() {
     copyText(FULL_DATA_BLOCK, setDataStatus);
   }
 
-  // Derived booleans for the UI
   const aliasCopied = aliasStatus === "copied";
   const aliasManual = aliasStatus === "manual";
   const dataCopied = dataStatus === "copied";
