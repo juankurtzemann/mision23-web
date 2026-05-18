@@ -107,33 +107,46 @@ export function Impact() {
   const [dataStatus, setDataStatus] = useState<CopyStatus>("idle");
 
   /**
-   * Robust copy strategy:
-   * 1. Try modern Clipboard API (best on HTTPS) — if it resolves, we're done
-   * 2. Fall back to execCommand (sync, preserves user gesture)
-   * 3. If both fail, show a "Cmd+C to copy" hint — by that point the text was
-   *    selected and the user can copy manually with one keystroke
+   * Bulletproof copy strategy:
+   * 1. Try modern Clipboard API
+   * 2. Try execCommand
+   * 3. If both fail, fall back to window.prompt() — native browser dialog
+   *    that the user can copy from with Cmd+C. It LOOKS less polished but it
+   *    is impossible to break.
    */
   function copyText(text: string, setStatus: (s: CopyStatus) => void) {
-    // Fire execCommand path synchronously first to preserve the user gesture
-    // for both APIs. The textarea stays in the DOM briefly so the user gesture
-    // is consumed by either path that succeeds.
+    console.log("[mision23] copyText called with:", text.slice(0, 30) + "…");
+
+    // Try sync execCommand path first (uses the active user gesture)
     const exec = selectAndExecCopy(text);
     if (exec.copied) {
+      console.log("[mision23] execCommand path: OK");
       setStatus("copied");
       setTimeout(() => setStatus("idle"), 2500);
-      // Best-effort: also write via modern API so paste history matches
-      void tryNativeCopy(text);
+      void tryNativeCopy(text); // also mirror to modern clipboard
       return;
     }
-    // execCommand didn't work — try modern API
+
+    // execCommand failed — try modern API
     tryNativeCopy(text).then((ok) => {
       if (ok) {
+        console.log("[mision23] navigator.clipboard path: OK");
         setStatus("copied");
-      } else {
-        setStatus("manual");
-        console.warn("[mision23] Both clipboard paths failed. Text to copy:", text);
+        setTimeout(() => setStatus("idle"), 2500);
+        return;
       }
-      setTimeout(() => setStatus("idle"), 4000);
+
+      console.warn("[mision23] Both APIs failed — falling back to prompt()");
+      setStatus("manual");
+      setTimeout(() => setStatus("idle"), 6000);
+
+      // Nuclear fallback: native browser prompt with the text pre-filled.
+      // The user can Cmd+C, Ctrl+C, or use the browser's copy menu.
+      try {
+        window.prompt("Copiá el texto (Cmd+C / Ctrl+C):", text);
+      } catch (err) {
+        console.error("[mision23] Even prompt() failed:", err);
+      }
     });
   }
 
