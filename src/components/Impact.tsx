@@ -48,80 +48,108 @@ CUIT: ${donationData.cuit}
 ${donationData.bank}
 CBU: ${donationData.cbu}`;
 
+type CopyStatus = "idle" | "copied" | "manual";
+
 /**
- * Copy text to clipboard. Tries the legacy execCommand path first because it
- * always runs synchronously inside the user-gesture context (which the modern
- * Clipboard API can lose if anything microtask-y happens before the await),
- * and falls back to navigator.clipboard if execCommand is unsupported.
+ * Copies text and returns true if the modern Clipboard API confirmed success.
+ * Used both for the actual copy AND for diagnostics if it fails.
  */
-function copyToClipboardSync(text: string): boolean {
-  // Path 1: temporary textarea + execCommand (synchronous, preserves user gesture)
+function tryNativeCopy(text: string): Promise<boolean> {
+  if (typeof navigator === "undefined" || !navigator.clipboard?.writeText) {
+    return Promise.resolve(false);
+  }
+  return navigator.clipboard.writeText(text)
+    .then(() => true)
+    .catch((err) => {
+      console.warn("[mision23] navigator.clipboard.writeText rejected:", err);
+      return false;
+    });
+}
+
+/**
+ * Selects text inside a textarea and tries execCommand as a sync fallback.
+ * Even if execCommand returns false, the text stays visually selected so the
+ * user can hit Cmd/Ctrl+C as a last resort.
+ */
+function selectAndExecCopy(text: string): { selected: boolean; copied: boolean } {
   try {
     const ta = document.createElement("textarea");
     ta.value = text;
     ta.setAttribute("readonly", "");
-    ta.contentEditable = "true";
     ta.style.position = "fixed";
-    ta.style.top = "0";
-    ta.style.left = "0";
-    ta.style.width = "1px";
-    ta.style.height = "1px";
-    ta.style.padding = "0";
-    ta.style.border = "none";
-    ta.style.outline = "none";
-    ta.style.boxShadow = "none";
-    ta.style.background = "transparent";
+    ta.style.top = "50%";
+    ta.style.left = "50%";
+    ta.style.transform = "translate(-50%, -50%)";
     ta.style.opacity = "0";
+    ta.style.pointerEvents = "none";
     document.body.appendChild(ta);
-
-    const range = document.createRange();
-    range.selectNodeContents(ta);
-    const sel = window.getSelection();
-    sel?.removeAllRanges();
-    sel?.addRange(range);
-    ta.setSelectionRange(0, text.length);
+    ta.focus();
     ta.select();
+    ta.setSelectionRange(0, text.length);
 
-    const ok = document.execCommand("copy");
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (err) {
+      console.warn("[mision23] execCommand threw:", err);
+    }
+
     document.body.removeChild(ta);
-    sel?.removeAllRanges();
-    if (ok) return true;
+    return { selected: true, copied };
   } catch (err) {
-    console.warn("[copy] execCommand failed:", err);
+    console.warn("[mision23] selectAndExecCopy crashed:", err);
+    return { selected: false, copied: false };
   }
-
-  // Path 2: modern Clipboard API as last resort (fire-and-forget so we still
-  // return a "succeeded" feedback to the user even if the browser pops a
-  // permission prompt)
-  if (typeof navigator !== "undefined" && navigator.clipboard) {
-    navigator.clipboard.writeText(text).catch((err) => {
-      console.warn("[copy] navigator.clipboard.writeText failed:", err);
-    });
-    return true;
-  }
-
-  return false;
 }
 
 export function Impact() {
-  const [aliasCopied, setAliasCopied] = useState(false);
-  const [dataCopied, setDataCopied] = useState(false);
+  const [aliasStatus, setAliasStatus] = useState<CopyStatus>("idle");
+  const [dataStatus, setDataStatus] = useState<CopyStatus>("idle");
+
+  /**
+   * Robust copy strategy:
+   * 1. Try modern Clipboard API (best on HTTPS) — if it resolves, we're done
+   * 2. Fall back to execCommand (sync, preserves user gesture)
+   * 3. If both fail, show a "Cmd+C to copy" hint — by that point the text was
+   *    selected and the user can copy manually with one keystroke
+   */
+  function copyText(text: string, setStatus: (s: CopyStatus) => void) {
+    // Fire execCommand path synchronously first to preserve the user gesture
+    // for both APIs. The textarea stays in the DOM briefly so the user gesture
+    // is consumed by either path that succeeds.
+    const exec = selectAndExecCopy(text);
+    if (exec.copied) {
+      setStatus("copied");
+      setTimeout(() => setStatus("idle"), 2500);
+      // Best-effort: also write via modern API so paste history matches
+      void tryNativeCopy(text);
+      return;
+    }
+    // execCommand didn't work — try modern API
+    tryNativeCopy(text).then((ok) => {
+      if (ok) {
+        setStatus("copied");
+      } else {
+        setStatus("manual");
+        console.warn("[mision23] Both clipboard paths failed. Text to copy:", text);
+      }
+      setTimeout(() => setStatus("idle"), 4000);
+    });
+  }
 
   function copyAlias() {
-    const ok = copyToClipboardSync(donationData.alias);
-    if (ok) {
-      setAliasCopied(true);
-      setTimeout(() => setAliasCopied(false), 2000);
-    }
+    copyText(donationData.alias, setAliasStatus);
   }
 
   function copyAllData() {
-    const ok = copyToClipboardSync(FULL_DATA_BLOCK);
-    if (ok) {
-      setDataCopied(true);
-      setTimeout(() => setDataCopied(false), 2000);
-    }
+    copyText(FULL_DATA_BLOCK, setDataStatus);
   }
+
+  // Derived booleans for the UI
+  const aliasCopied = aliasStatus === "copied";
+  const aliasManual = aliasStatus === "manual";
+  const dataCopied = dataStatus === "copied";
+  const dataManual = dataStatus === "manual";
 
   return (
     <section id="donar" className="section-padding relative overflow-hidden bg-asfalto">
@@ -225,6 +253,11 @@ export function Impact() {
                   Alias copiado!
                 </p>
               )}
+              {aliasManual && (
+                <p className="mt-2 text-center text-sm font-bold text-celeste animate-fade-in">
+                  Apretá Cmd+C (o Ctrl+C) para copiar
+                </p>
+              )}
 
               {/* Bank details */}
               <div className="mt-6 space-y-2 rounded-xl bg-white/5 p-4 text-sm">
@@ -258,6 +291,8 @@ export function Impact() {
                     </svg>
                     <span className="font-bold text-dorado">Datos copiados!</span>
                   </>
+                ) : dataManual ? (
+                  <span className="font-bold text-celeste">Apretá Cmd+C (o Ctrl+C) para copiar</span>
                 ) : (
                   <>
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
