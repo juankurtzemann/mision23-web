@@ -2,15 +2,42 @@
 
 import { useState, useEffect, useRef } from "react";
 import { ScrollReveal } from "./ScrollReveal";
-import { TOTAL_KM } from "@/lib/provinces";
+import { TOTAL_KM, getCurrentMissionDay, provinceNames } from "@/lib/provinces";
 import { provincePaths } from "@/lib/argentina-paths";
+
+type ProvinceState = "past" | "current" | "future";
+
+const PROVINCE_COLORS: Record<ProvinceState, { fill: string; stroke: string; opacity: number }> = {
+  past: { fill: "#4a9cd9", stroke: "#2d7eb9", opacity: 0.95 },
+  current: { fill: "#e8a90e", stroke: "#b8830a", opacity: 1 },
+  future: { fill: "#c8ddf0", stroke: "#8ab4d4", opacity: 0.6 },
+};
 
 export function RouteMap() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [clicks, setClicks] = useState<Record<string, number>>({});
   const [easterEgg, setEasterEgg] = useState<string | null>(null);
   const [clickPos, setClickPos] = useState<{ x: number; y: number } | null>(null);
+  const [currentDay, setCurrentDay] = useState<number>(0);
   const svgRef = useRef<SVGSVGElement>(null);
+
+  // Compute current day on mount (and re-check every minute in case it ticks over)
+  useEffect(() => {
+    const update = () => setCurrentDay(getCurrentMissionDay());
+    update();
+    const id = setInterval(update, 60_000);
+    return () => clearInterval(id);
+  }, []);
+
+  // Map province name → state based on its position in the itinerary (provinceNames is ordered)
+  function getProvinceState(name: string): ProvinceState {
+    const idx = provinceNames.indexOf(name);
+    if (idx === -1 || currentDay === 0) return "future";
+    const dayForProvince = idx + 1;
+    if (dayForProvince < currentDay) return "past";
+    if (dayForProvince === currentDay) return "current";
+    return "future";
+  }
 
   // 3D tilt on mouse move
   useEffect(() => {
@@ -124,18 +151,36 @@ export function RouteMap() {
               {Object.entries(provincePaths).map(([name, d]) => {
                 const isHovered = hovered === name;
                 const isEaster = easterEgg === name;
+                const state = getProvinceState(name);
+                const colors = PROVINCE_COLORS[state];
+
+                // Base fill comes from state; hover/easter override on top
+                const fill = isEaster
+                  ? "#e8a90e"
+                  : isHovered
+                    ? state === "current" ? "#ffc232" : state === "past" ? "#5fb0e8" : "#4a9cd9"
+                    : colors.fill;
+                const stroke = isHovered || isEaster ? "#fff" : colors.stroke;
+                const useGlow = state === "current" || isEaster;
+                const opacity = isEaster
+                  ? 1
+                  : isHovered
+                    ? 1
+                    : hovered
+                      ? 0.4
+                      : colors.opacity;
 
                 return (
                   <path
                     key={name}
                     d={d}
                     className="province-path"
-                    fill={isEaster ? "#e8a90e" : isHovered ? "#4a9cd9" : "#c8ddf0"}
-                    stroke={isHovered || isEaster ? "#fff" : "#8ab4d4"}
-                    strokeWidth={isHovered || isEaster ? 2 : 0.5}
+                    fill={fill}
+                    stroke={stroke}
+                    strokeWidth={isHovered || isEaster ? 2 : state === "current" ? 1.5 : 0.5}
                     strokeLinejoin="round"
-                    opacity={isEaster ? 1 : isHovered ? 1 : hovered ? 0.4 : 0.88}
-                    filter={isEaster ? "url(#glow-big)" : isHovered ? "url(#glow)" : undefined}
+                    opacity={opacity}
+                    filter={useGlow || isHovered ? (isEaster || state === "current" ? "url(#glow-big)" : "url(#glow)") : undefined}
                     onMouseEnter={() => setHovered(name)}
                     onMouseLeave={() => setHovered(null)}
                     onClick={(e) => {
@@ -194,16 +239,44 @@ export function RouteMap() {
               </div>
             )}
 
-            {/* Live tracking badge */}
-            <div className="absolute top-4 right-4 flex items-center gap-2 rounded-full border border-celeste/30 bg-white/90 px-3 py-1.5 shadow-sm animate-breathe">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-celeste opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-celeste" />
-              </span>
-              <span className="text-xs font-bold text-text">
-                Tracking en vivo pronto
-              </span>
-            </div>
+            {/* Live tracking badge — shows current province if mission is active */}
+            {(() => {
+              const isActive = currentDay >= 1 && currentDay <= 23;
+              const currentProvince = isActive ? provinceNames[currentDay - 1] : null;
+              const dotColor = isActive ? "bg-dorado" : currentDay > 23 ? "bg-celeste" : "bg-celeste";
+              const label = isActive
+                ? `Hoy en ${currentProvince}`
+                : currentDay > 23
+                  ? "Misión completada"
+                  : "Tracking en vivo pronto";
+              return (
+                <div className="absolute top-4 right-4 flex items-center gap-2 rounded-full border border-celeste/30 bg-white/90 px-3 py-1.5 shadow-sm animate-breathe">
+                  <span className="relative flex h-2 w-2">
+                    <span className={`absolute inline-flex h-full w-full animate-ping rounded-full ${dotColor} opacity-75`} />
+                    <span className={`relative inline-flex h-2 w-2 rounded-full ${dotColor}`} />
+                  </span>
+                  <span className="text-xs font-bold text-text">{label}</span>
+                </div>
+              );
+            })()}
+
+            {/* Map legend — only shows while mission is active */}
+            {currentDay >= 1 && currentDay <= 23 && (
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-text-secondary">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: "#4a9cd9" }} />
+                  Recorridas
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: "#e8a90e" }} />
+                  Hoy
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-sm border border-celeste/40" style={{ backgroundColor: "#c8ddf0" }} />
+                  Próximas
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </div>

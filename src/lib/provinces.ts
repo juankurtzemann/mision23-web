@@ -12,6 +12,24 @@ export const TOTAL_MEALS_GOAL = 100_000;
 export const CURRENT_PLATES = 3150;
 export const MISSION_START = "2026-05-16T00:00:00-03:00";
 export const MISSION_END = "2026-06-07T23:59:00-03:00";
+export const TOTAL_DAYS = 23;
+
+/**
+ * Returns the current mission day (1-23) based on the local date.
+ * Returns 0 if mission hasn't started, TOTAL_DAYS+1 if it's over.
+ * provinceNames[currentDay - 1] is the province for that day.
+ */
+export function getCurrentMissionDay(now: Date = new Date()): number {
+  const start = new Date(MISSION_START);
+  const msPerDay = 1000 * 60 * 60 * 24;
+  // Use local-date comparison to avoid timezone edge cases at the day boundary
+  const startMidnight = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+  const nowMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dayIndex = Math.floor((nowMidnight.getTime() - startMidnight.getTime()) / msPerDay);
+  if (dayIndex < 0) return 0;
+  if (dayIndex >= TOTAL_DAYS) return TOTAL_DAYS + 1;
+  return dayIndex + 1;
+}
 
 export const donationData = {
   entity: "ASOCIACION CIVIL BAR",

@@ -41,8 +41,7 @@ function AnimatedCounter({ target, duration = 2500 }: { target: number; duration
   );
 }
 
-const FULL_DATA_BLOCK = `BAR
-Titular: Asociacion Civil BAR
+const FULL_DATA_BLOCK = `Titular: Asociacion Civil BAR
 Alias: ${donationData.alias.toLowerCase()}
 CUIT: ${donationData.cuit}
 ${donationData.bank}
@@ -110,7 +109,7 @@ export function Impact() {
     console.log("[mision23] copyText click handler running, text:", text.slice(0, 30) + "…");
     const ok = copySync(text);
     setStatus(ok ? "copied" : "manual");
-    setTimeout(() => setStatus("idle"), 2500);
+    setTimeout(() => setStatus("idle"), 3500);
   }
 
   function copyAlias() {
@@ -201,19 +200,25 @@ export function Impact() {
               {/* Alias box */}
               <button
                 onClick={copyAlias}
-                className="group mt-6 flex w-full items-center justify-between rounded-2xl border border-dorado/30 bg-asfalto px-6 py-5 transition-all hover:border-dorado/60 hover:shadow-lg hover:shadow-dorado/10"
+                className={`group mt-6 flex w-full items-center justify-between rounded-2xl border px-6 py-5 transition-all duration-300 ${
+                  aliasCopied
+                    ? "border-dorado bg-dorado scale-[1.02] shadow-lg shadow-dorado/40"
+                    : "border-dorado/30 bg-asfalto hover:border-dorado/60 hover:shadow-lg hover:shadow-dorado/10"
+                }`}
               >
                 <div className="text-left">
-                  <div className="text-[10px] font-bold text-white/30 uppercase tracking-[0.15em]">
-                    Alias para donar
+                  <div className={`text-[10px] font-bold uppercase tracking-[0.15em] transition-colors ${aliasCopied ? "text-asfalto/70" : "text-white/30"}`}>
+                    {aliasCopied ? "Copiado al portapapeles" : "Alias para donar"}
                   </div>
-                  <div className="mt-1 font-heading text-2xl font-900 text-dorado sm:text-3xl">
+                  <div className={`mt-1 font-heading text-2xl font-900 sm:text-3xl transition-colors ${aliasCopied ? "text-asfalto" : "text-dorado"}`}>
                     {donationData.alias}
                   </div>
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-dorado/20 text-dorado transition-colors group-hover:bg-dorado group-hover:text-asfalto">
+                <div className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
+                  aliasCopied ? "bg-asfalto text-dorado" : "bg-dorado/20 text-dorado group-hover:bg-dorado group-hover:text-asfalto"
+                }`}>
                   {aliasCopied ? (
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                       <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                     </svg>
                   ) : (
@@ -224,12 +229,12 @@ export function Impact() {
                 </div>
               </button>
               {aliasCopied && (
-                <p className="mt-2 text-center text-sm font-bold text-dorado animate-fade-in">
-                  Alias copiado!
+                <p className="mt-3 text-center text-base font-bold text-dorado animate-fade-in">
+                  ✓ Alias copiado al portapapeles
                 </p>
               )}
               {aliasManual && (
-                <p className="mt-2 text-center text-sm font-bold text-celeste animate-fade-in">
+                <p className="mt-3 text-center text-base font-bold text-celeste animate-fade-in">
                   Apretá Cmd+C (o Ctrl+C) para copiar
                 </p>
               )}
