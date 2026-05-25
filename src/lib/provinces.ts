@@ -9,7 +9,7 @@ export const provinceNames = [
 export const TOTAL_KM = 10_000;
 export const TOTAL_MEALS_GOAL = 100_000;
 /** Platos recaudados hasta el momento. Cambiar acá actualiza todos los contadores y barras de progreso del sitio. */
-export const CURRENT_PLATES = 5623;
+export const CURRENT_PLATES = 6128;
 export const MISSION_START = "2026-05-16T00:00:00-03:00";
 export const MISSION_END = "2026-06-07T23:59:00-03:00";
 export const TOTAL_DAYS = 23;
