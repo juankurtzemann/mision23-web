@@ -304,13 +304,10 @@ export function Impact() {
                   />
                   <div>
                     <p className="text-sm font-bold text-white/70">
-                      Escaneá con MercadoPago
+                      Escaneá con cualquier billetera virtual
                     </p>
                     <p className="mt-1 text-xs text-white/40">
-                      Abrí la app de MercadoPago, tocá &ldquo;QR&rdquo; y escaneá este código para donar directo.
-                    </p>
-                    <p className="mt-2 text-[10px] text-white/25">
-                      También funciona con cualquier otro banco o billetera virtual que lea QR.
+                      Abrí tu app de banco o billetera (MercadoPago, Naranja X, Brubank, Ualá, Galicia, BBVA, lo que uses), tocá &ldquo;QR&rdquo; y escaneá este código para donar directo.
                     </p>
                   </div>
                 </div>
