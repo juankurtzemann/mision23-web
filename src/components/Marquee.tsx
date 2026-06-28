@@ -1,14 +1,14 @@
 "use client";
 
 const items = [
+  "MISIÓN CUMPLIDA",
   "23 PROVINCIAS",
   "23 DÍAS",
-  "100.000 PLATOS",
-  "10.000 KM",
-  "TODO ANTES DE LAS 23:59",
-  "SIN EXCEPCIONES",
-  "EL RELOJ NO PARA",
+  "+15.000 KM",
+  "BANDERA ENTREGADA",
+  "LO DIJERON IMPOSIBLE",
   "CADA PLATO CUENTA",
+  "GRACIAS ARGENTINA",
 ];
 
 export function Marquee() {

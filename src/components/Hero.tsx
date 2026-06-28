@@ -104,6 +104,7 @@ function DayBadge({ day }: { day: number }) {
 
 export function Hero() {
   const status = useMissionStatus();
+  const isDone = status.phase === "done";
 
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden bg-asfalto">
@@ -127,16 +128,27 @@ export function Hero() {
       />
 
       <div className="relative z-10 mx-auto max-w-5xl px-4 text-center">
-        {/* Urgency badge */}
-        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-urgente/40 bg-urgente/10 px-4 py-1.5 animate-fade-in">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-urgente opacity-75" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-urgente" />
-          </span>
-          <span className="text-xs font-bold tracking-wider text-urgente/90 uppercase">
-            El reloj ya está corriendo
-          </span>
-        </div>
+        {/* Status badge */}
+        {isDone ? (
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-dorado/40 bg-dorado/10 px-4 py-1.5 animate-fade-in">
+            <svg className="h-3.5 w-3.5 text-dorado" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            <span className="text-xs font-bold tracking-wider text-dorado uppercase">
+              Misión cumplida · 23/23
+            </span>
+          </div>
+        ) : (
+          <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-urgente/40 bg-urgente/10 px-4 py-1.5 animate-fade-in">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-urgente opacity-75" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-urgente" />
+            </span>
+            <span className="text-xs font-bold tracking-wider text-urgente/90 uppercase">
+              El reloj ya está corriendo
+            </span>
+          </div>
+        )}
 
         {/* Main title */}
         <h1 className="animate-fade-up font-heading text-shadow-hero">
@@ -165,7 +177,7 @@ export function Hero() {
             23 provincias. 23 días.
           </p>
           <p className="mx-auto mt-2 max-w-2xl font-heading text-2xl font-800 text-dorado sm:text-3xl md:text-4xl">
-            100.000 platos de comida.
+            {isDone ? "Bandera entregada a la Selección." : "100.000 platos de comida."}
           </p>
         </div>
 
@@ -174,24 +186,49 @@ export function Hero() {
           className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4"
           style={{ animation: "fade-up 0.7s ease-out 0.45s both" }}
         >
-          <a
-            href="#donar"
-            className="animate-glow group relative inline-flex items-center gap-2 rounded-full bg-dorado px-8 py-4 text-base font-bold text-asfalto transition-all hover:bg-dorado-light active:scale-95"
-          >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-            </svg>
-            Donar platos
-          </a>
-          <a
-            href="#mision"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-base font-medium text-white transition-all hover:border-white/40 hover:bg-white/5 active:scale-95"
-          >
-            Qué es esto?
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
+          {isDone ? (
+            <>
+              <a
+                href="#cierre"
+                className="animate-glow group relative inline-flex items-center gap-2 rounded-full bg-dorado px-8 py-4 text-base font-bold text-asfalto transition-all hover:bg-dorado-light active:scale-95"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+                Ver cómo terminó
+              </a>
+              <a
+                href="#donar"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-base font-medium text-white transition-all hover:border-white/40 hover:bg-white/5 active:scale-95"
+              >
+                Donar platos
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+            </>
+          ) : (
+            <>
+              <a
+                href="#donar"
+                className="animate-glow group relative inline-flex items-center gap-2 rounded-full bg-dorado px-8 py-4 text-base font-bold text-asfalto transition-all hover:bg-dorado-light active:scale-95"
+              >
+                <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+                Donar platos
+              </a>
+              <a
+                href="#mision"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-4 text-base font-medium text-white transition-all hover:border-white/40 hover:bg-white/5 active:scale-95"
+              >
+                Qué es esto?
+                <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+            </>
+          )}
         </div>
 
         {/* Mission status: day badge + countdown to end-of-day */}

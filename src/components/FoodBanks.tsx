@@ -80,6 +80,12 @@ export function FoodBanks() {
               llegan a comedores, merenderos, hogares de niños y familias en situación de vulnerabilidad.
               Trabajan con más de 800 organizaciones sociales y llegan a cada rincón de Argentina.
             </p>
+            <p>
+              Durante la ruta visitamos sus bancos en{" "}
+              <strong className="text-text">Mendoza, Santiago del Estero, Chaco, Entre Ríos y Córdoba</strong>,
+              y comedores como <strong className="text-text">La Nueva Esperanza</strong>. Vimos con nuestros
+              propios ojos a dónde llega cada peso donado.
+            </p>
           </div>
         </ScrollReveal>
 

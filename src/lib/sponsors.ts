@@ -123,7 +123,7 @@ export const SPONSORS: Sponsor[] = [
     logo: "/images/sponsors/grupo-orono.png",
     href: "https://www.grupoorono.com.ar",
     rubro: "Salud",
-    logoScale: 1.9,
+    logoScale: 1.05,
   },
 
   // ORO

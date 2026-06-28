@@ -6,7 +6,37 @@ export const provinceNames = [
   "Córdoba", "Buenos Aires", "Santa Fe",
 ];
 
-export const TOTAL_KM = 10_000;
+/**
+ * Vlog de YouTube de cada provincia, en el orden real de la ruta (día 1 → 23).
+ * Las claves coinciden con provinceNames. Tocando la provincia en el mapa se abre su video.
+ */
+export const provinceVideos: Record<string, string> = {
+  "Tierra del Fuego": "https://youtu.be/cWM4ibttAno",       // Día 1
+  "Santa Cruz": "https://youtu.be/y8nhrDFweOA",             // Día 2
+  "Chubut": "https://youtu.be/MsWQYDl7Iig",                 // Día 3
+  "Río Negro": "https://youtu.be/8wGf6pltSlc",              // Día 4
+  "Neuquén": "https://youtu.be/CkxkvZ4WDTU",                // Día 5
+  "La Pampa": "https://youtu.be/iJ6WiS_q2YM",               // Día 6
+  "San Luis": "https://youtu.be/RVgWbU7OxQM",               // Día 7
+  "Mendoza": "https://youtu.be/yNCG0weNoDI",                // Día 8
+  "San Juan": "https://youtu.be/dKNPTaT0SGA",               // Día 9 (Barassi)
+  "La Rioja": "https://youtu.be/PHF2GN09YXQ",               // Día 10
+  "Catamarca": "https://youtu.be/lVEzmfuasBM",              // Día 11
+  "Santiago del Estero": "https://youtu.be/5Ocfoq2_muY",    // Día 12 (Autódromo Termal)
+  "Tucumán": "https://youtu.be/Z5vOlnEI38M",                // Día 13 (Nico Sánchez)
+  "Salta": "https://youtu.be/nGymgUGV7ec",                  // Día 14
+  "Jujuy": "https://youtu.be/hpdn8GMUgtQ",                  // Día 15
+  "Formosa": "https://youtu.be/Di2v-z8-59o",                // Día 16
+  "Chaco": "https://youtu.be/NnBti6jCj-8",                  // Día 17
+  "Corrientes": "https://youtu.be/2dY9WhziWdk",             // Día 18
+  "Misiones": "https://youtu.be/24IpixbLLzA",               // Día 19
+  "Entre Ríos": "https://youtu.be/7xOrguztTiI",             // Día 20 (Comedor)
+  "Córdoba": "https://youtu.be/9cXg6-Br0F0",                // Día 21
+  "Buenos Aires": "https://youtu.be/ulH6Yf5sY9k",           // Día 22 (Gero Arias)
+  "Santa Fe": "https://youtu.be/UE7MaU8xVBw",               // Día 23 (Gran final)
+};
+
+export const TOTAL_KM = 15_000;
 export const TOTAL_MEALS_GOAL = 100_000;
 /** Platos recaudados hasta el momento. Cambiar acá actualiza todos los contadores y barras de progreso del sitio. */
 export const CURRENT_PLATES = 16000;
@@ -65,20 +95,20 @@ export const faqData = [
     category: "La Misión y las Reglas",
     items: [
       {
-        q: "Es posible hacer 23 provincias en 23 días?",
-        a: "Ese es el punto. Es un desafío real con consecuencias reales. Si no se completa una provincia antes de las 23:59... bueno, vas a tener que seguirlo para ver qué pasa."
+        q: "Era posible hacer 23 provincias en 23 días?",
+        a: "Todos decían que no. Y se hizo: 23 provincias completas en 23 días consecutivos, cada una antes de las 23:59. Sin saltarse ninguna."
       },
       {
-        q: "Qué pasa si no se llega a los 100.000 platos?",
-        a: "Si llegamos a 73.000, son 73.000 personas que comen. Cada plato importa. Pero la meta son 100.000 y no vamos a parar hasta llegar."
+        q: "Se llegó a los 100.000 platos?",
+        a: "La ruta terminó, pero la recaudación sigue abierta. Cada plato cuenta y la cuenta no para: podés sumar el tuyo ahora mismo por el alias MISION23.COM."
       },
       {
-        q: "Qué tiene que hacer Juan en cada provincia?",
-        a: "Tres cosas innegociables: conseguir una firma en la bandera, completar una actividad cultural local, y terminar todo antes de las 23:59. Qué actividad? Eso lo vas a ver en tiempo real."
+        q: "Qué tenía que hacer Juan en cada provincia?",
+        a: "Tres cosas innegociables: conseguir una firma en la bandera, completar una actividad cultural local, y terminar todo antes de las 23:59. Las cumplió las 23 veces."
       },
       {
-        q: "Qué pasa si falla una regla?",
-        a: "Seguí la misión y vas a ver. Las reglas son reales. No hay trampa."
+        q: "Falló alguna regla?",
+        a: "Ninguna. 23 de 23. Las reglas eran reales y se cumplieron todas, en cámara."
       },
     ]
   },
@@ -86,12 +116,12 @@ export const faqData = [
     category: "Participación y La Bandera",
     items: [
       {
-        q: "Cómo eligen a quién firma la bandera?",
-        a: "Una persona por provincia. Si querés ser la firma de la tuya, mandá un mensaje por Instagram a @juankurtzemann con tu provincia y por qué vos."
+        q: "Quiénes firmaron la bandera?",
+        a: "Una persona por provincia: 23 firmas que representan a 46 millones de argentinos. Referentes, atletas y gente con historias que merecen contarse."
       },
       {
-        q: "Qué va a pasar con la bandera después?",
-        a: "Se entrega a la Selección Argentina para el Mundial 2026. 23 firmas que representan a 46 millones de argentinos."
+        q: "Qué pasó con la bandera?",
+        a: "Llegó a su destino: se la entregamos a la Selección Argentina, de la mano del Presidente de la AFA, de cara al Mundial 2026."
       },
       {
         q: "Puedo donar con tarjeta?",
@@ -103,16 +133,16 @@ export const faqData = [
     category: "Sobre el Viaje",
     items: [
       {
-        q: "Cuándo arranca?",
-        a: "16 de mayo de 2026. El reloj ya está corriendo."
+        q: "Cuándo fue?",
+        a: "Del 16 de mayo al 7 de junio de 2026. 23 días, de Ushuaia a Rosario. Misión cumplida."
       },
       {
-        q: "Juan viaja solo?",
-        a: "Juan es la cara, pero hay equipo. Y en algunas provincias se suman copilotos. Quiénes? Eso se va a ir revelando."
+        q: "Juan viajó solo?",
+        a: "Juan fue la cara, pero hubo un equipo enorme atrás. Y en varias provincias se sumaron copilotos."
       },
       {
-        q: "Cómo sigo el avance?",
-        a: "Contenido diario en Instagram (@juankurtzemann), YouTube (@juankurt) y TikTok (@juan.kurtzemann). Todo en tiempo real."
+        q: "Dónde veo todo lo que pasó?",
+        a: "Está todo en Instagram (@juankurtzemann), YouTube (@juankurt) y TikTok (@juankurtzemann). 23 días documentados día por día."
       },
     ]
   },

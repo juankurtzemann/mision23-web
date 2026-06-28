@@ -343,3 +343,13 @@ details summary { cursor: pointer; list-style: none; }
 details summary::-webkit-details-marker { display: none; }
 details[open] summary .faq-icon { transform: rotate(45deg); }
 details[open] .faq-content { animation: fade-up 0.3s ease-out both; }
+
+/* ═══ KEYBOARD FOCUS (a11y) ═══ */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-dorado);
+  outline-offset: 2px;
+  border-radius: 4px;
+}

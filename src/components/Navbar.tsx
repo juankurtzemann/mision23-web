@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "#mision", label: "La Misión", sectionId: "mision" },
+  { href: "#cierre", label: "Lo logramos", sectionId: "cierre" },
   { href: "#donar", label: "Donar", sectionId: "donar" },
   { href: "#ruta", label: "Ruta", sectionId: "ruta" },
   { href: "#juan", label: "Juan", sectionId: "juan" },

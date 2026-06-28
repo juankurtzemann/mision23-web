@@ -45,8 +45,8 @@ export function AboutJuan() {
                   </p>
                   <p>
                     A los 15, negado pero convencido por mi viejo, tuve mi primer voluntariado
-                    en el Banco de Alimentos Rosario. Ahora, con 20 y 10.000 km por delante,
-                    la escala es otra. Pero la idea es la misma:{" "}
+                    en el Banco de Alimentos Rosario. Ahora, con 20 y +15.000 km recorridos,
+                    la escala fue otra. Pero la idea sigue siendo la misma:{" "}
                     <strong className="text-text">que nadie se quede sin comer.</strong>
                   </p>
                 </div>
@@ -77,7 +77,7 @@ export function AboutJuan() {
                     YouTube
                   </a>
                   <a
-                    href="https://tiktok.com/@juan.kurtzemann"
+                    href="https://tiktok.com/@juankurtzemann"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-text-secondary transition-all hover:border-text hover:text-text active:scale-95"

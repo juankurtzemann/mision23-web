@@ -3,6 +3,7 @@ import { Hero } from "@/components/Hero";
 import { PresentedBy } from "@/components/PresentedBy";
 import { Marquee } from "@/components/Marquee";
 import { SponsorsStrip } from "@/components/SponsorsStrip";
+import { Victory } from "@/components/Victory";
 import { Mission } from "@/components/Mission";
 import { HorizontalRules } from "@/components/HorizontalRules";
 import { Impact } from "@/components/Impact";
@@ -25,6 +26,7 @@ export default function Home() {
         <PresentedBy />
         <Marquee />
         <SponsorsStrip />
+        <Victory />
         <HorizontalRules />
         <Mission />
         <Impact />

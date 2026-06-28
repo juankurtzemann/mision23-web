@@ -72,21 +72,21 @@ export function Mission() {
 
         <ScrollReveal>
           <p className="mx-auto mt-4 max-w-3xl text-center text-base leading-relaxed text-text-secondary sm:text-lg">
-            Misión 23 es cruzar las 23 provincias argentinas en 23 días para recaudar{" "}
-            <strong className="text-dorado-dark">100.000 platos de comida</strong> junto a Bancos de Alimentos de Argentina.
-            Cada día, todo tiene que estar completo antes de las 23:59.
-            <strong className="text-text"> Si no se cumple, se ve en cámara.</strong>
+            Misión 23 fue cruzar las 23 provincias argentinas en 23 días para recaudar
+            platos de comida junto a Bancos de Alimentos de Argentina. La ruta terminó, pero{" "}
+            <strong className="text-text">a los 100.000 platos todavía no llegamos.</strong>{" "}
+            La recaudación sigue abierta y <strong className="text-dorado-dark">cada plato cuenta</strong>.
           </p>
         </ScrollReveal>
 
-        {/* Suspense question */}
+        {/* Resolved — mission accomplished */}
         <ScrollReveal>
-          <div className="mx-auto mt-8 max-w-md rounded-2xl border border-urgente/20 bg-urgente/5 p-5 text-center">
-            <p className="font-heading text-lg font-800 text-text sm:text-xl">
-              Lo logra?
+          <div className="mx-auto mt-8 max-w-md rounded-2xl border border-dorado/30 bg-dorado/5 p-5 text-center">
+            <p className="font-heading text-lg font-800 text-dorado-dark sm:text-xl">
+              Lo logró.
             </p>
             <p className="mt-1 text-sm text-text-secondary">
-              23 provincias. 10.000 km. Un deadline por día. Las chances son pocas.
+              23 provincias. +15.000 km. Un deadline por día. Contra todos los pronósticos, lo cumplió.
             </p>
           </div>
         </ScrollReveal>
@@ -97,8 +97,8 @@ export function Mission() {
             {[
               { value: 23, suffix: "", label: "Provincias" },
               { value: 23, suffix: "", label: "Días" },
-              { value: 10000, suffix: "", label: "Kilómetros" },
-              { value: 100000, suffix: "", label: "Platos" },
+              { value: 15000, suffix: "+", label: "Kilómetros" },
+              { value: 100000, suffix: "", label: "Platos · la meta" },
             ].map((stat) => (
               <div
                 key={stat.label}
